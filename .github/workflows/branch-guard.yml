@@ -1,0 +1,57 @@
+name: Branch Startegy Guard
+
+on:
+  pull_request_target:
+    branches:
+      - main
+      - develop
+    types:
+      - opened
+      - edited        # re-runs if someone changes the PR target branch
+      - synchronize
+      - reopened
+      - ready_for_review
+
+permissions:
+  contents: read
+
+jobs:
+  validate-branch-flow:
+    name: Enforce Branch Strategy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate source and target branches
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+          IS_SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          set -euo pipefail
+
+          echo "Checking PR: ${HEAD_REF} -> ${BASE_REF} (same repo: ${IS_SAME_REPO})"
+
+          if [ "$BASE_REF" = "main" ]; then
+            if [ "$IS_SAME_REPO" = "true" ] && {
+              [ "$HEAD_REF" = "develop" ] ||
+              [[ "$HEAD_REF" =~ ^hotfix/[a-z0-9][a-z0-9-]*$ ]]
+            }; then
+              echo "Allowed merge into 'main': ${HEAD_REF}"
+              exit 0
+            fi
+            echo "::error::Blocked! '${HEAD_REF}' cannot merge directly into 'main'."
+            echo "Only internal 'develop' or 'hotfix/<kebab-name>' branches may merge into 'main'."
+            echo "Change this PR's base branch to 'develop'."
+            exit 1
+          fi
+
+          if [ "$BASE_REF" = "develop" ]; then
+            if { [ "$IS_SAME_REPO" = "true" ] && [ "$HEAD_REF" = "main" ]; } ||
+              [[ "$HEAD_REF" =~ ^(feature|bugfix|hotfix|chore|docs|refactor|test)/[a-z0-9][a-z0-9-]*$ ]]; then
+              echo "Allowed merge into 'develop': ${HEAD_REF}"
+              exit 0
+            fi
+            echo "::error::Blocked! '${HEAD_REF}' is not an allowed branch name for 'develop'."
+            echo "Use feature/, bugfix/, hotfix/, chore/, docs/, refactor/, or test/ + lowercase kebab-case."
+            echo "(Internal 'main' is also allowed to back-merge hotfixes into 'develop'.)"
+            exit 1
+          fi
