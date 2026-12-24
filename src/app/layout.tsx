@@ -39,7 +39,10 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${cormorant.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col celestial-backdrop text-[#1a1815] font-sans">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col celestial-backdrop text-[#1a1815] font-sans"
+      >
         {children}
       </body>
     </html>
