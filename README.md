@@ -1,3 +1,11 @@
+# Jeevachakra
+
+Free, open-source Vedic Kundli (birth chart) web app built with Next.js & Tailwind CSS — featuring Lahiri/KP/Raman ephemeris, D1–D60 charts, collision-free North/South/East/Sky Wheel layouts, Dashas, Ashtakavarga, Shadbala, KP, Lal Kitab, Kundali Milan, Life & Lagna reports, NASA/Oxford planet colors, customizable A4 PDF printing, and zero login.
+
+---
+![jeevachakra-landing-page](public/image.png)
+
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
