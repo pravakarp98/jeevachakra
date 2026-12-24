@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #faf8f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3efe8;
+  --border-hairline: #e6e0d5;
+  --border-strong: #d4cbbd;
+  --ink-primary: #1a1815;
+  --ink-secondary: #58524a;
+  --ink-muted: #827b71;
+  --accent-gold: #a67f43;
+  --accent-gold-soft: #f5efe4;
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink-primary);
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+body {
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars for horizontal tab strips and wide tables */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Clean minimalist paper grain backdrop */
+.celestial-backdrop {
+  background-color: #faf8f4;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(186, 152, 92, 0.09) 0%, transparent 42%),
+    radial-gradient(circle at 84% 8%, rgba(92, 134, 171, 0.07) 0%, transparent 44%),
+    radial-gradient(circle at 50% 95%, rgba(176, 141, 87, 0.06) 0%, transparent 45%);
+}
+
+/* Smooth focus rings */
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid rgba(166, 127, 67, 0.55);
+  outline-offset: 2px;
+}
+
+/* Clean print stylesheet for Kundli reports */
+@media print {
+  @page {
+    margin: 10mm;
+    size: A4 portrait;
+  }
+
+  * {
+    box-sizing: border-box !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Critical: Chromium/Edge mis-paginates when <body> uses display: flex or h-full */
+  html,
+  body {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #1a1815 !important;
+    overflow: visible !important;
+  }
+
+  .print-hide {
+    display: none !important;
+  }
+
+  /* When printing via the Print Selector dialog, render ONLY the clean A4 report tree */
+  body.is-printing-report #jeevachakra-app-shell {
+    display: none !important;
+  }
+
+  body.is-printing-report #jeevachakra-print-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  #jeevachakra-print-root table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+  }
+
+  #jeevachakra-print-root th,
+  #jeevachakra-print-root td {
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+  }
+
+  #jeevachakra-print-root tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  #jeevachakra-print-root svg {
+    display: block !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Fallback if the user hits Ctrl+P directly without the dialog */
+  .overflow-x-auto,
+  .overflow-hidden {
+    overflow: visible !important;
+  }
+
+  header.sticky {
+    position: static !important;
+    backdrop-filter: none !important;
+  }
+
+  .print-avoid-break,
+  .print-break-inside-avoid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-page-break {
+    break-before: page !important;
+    page-break-before: always !important;
+    margin-top: 0 !important;
+  }
+
+  .print-shadow-none {
+    box-shadow: none !important;
+  }
+}
