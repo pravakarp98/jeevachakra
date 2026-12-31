@@ -7,7 +7,7 @@ import {
   HOUSE_SIGNIFICATIONS,
   PLANET_META,
   RASHIS,
-  getPlanetTextColor,
+  getPlanetTextColorVar,
 } from '@/lib/celestial-data';
 import {
   ChartStyle,
@@ -207,7 +207,7 @@ export function PlanetDetailModal({ planet, colorMode, onClose }: PlanetModalPro
                 </p>
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#6b645a]">
                   <span>Source: {PLANET_META[planet.id].astroSource}</span>
-                  <span style={{ color: getPlanetTextColor(planet.id, 'navagraha') }} className="font-medium">
+                  <span style={{ color: getPlanetTextColorVar(planet.id, 'navagraha') }} className="font-medium">
                     Vedic: {PLANET_META[planet.id].vedicColorName}
                   </span>
                 </div>

@@ -144,7 +144,10 @@ export function generateLifeReport(report: KundliReport): ReportSection[] {
   const merc = byId.Mercury;
   const sun = byId.Sun;
 
-  const yogasNames = report.yogas.filter((y) => y.category !== 'Dosha').map((y) => y.name).slice(0, 4);
+  const yogasNames = report.yogas
+    .filter((y) => y.category !== 'Dosha' && !y.cancelled && y.id !== 'papa-kartari-lagna' && y.id !== 'guru-chandala' && y.id !== 'shakata-yoga')
+    .map((y) => y.name)
+    .slice(0, 5);
 
   return [
     {

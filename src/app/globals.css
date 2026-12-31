@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --bg-canvas: #faf8f4;
@@ -11,6 +12,64 @@
   --ink-muted: #827b71;
   --accent-gold: #a67f43;
   --accent-gold-soft: #f5efe4;
+
+  /* Chart SVG palette (light parchment default) */
+  --chart-bg: #fdfcf9;
+  --chart-panel: #faf6ef;
+  --chart-ring-alt: #faf7f1;
+  --chart-ring-core: #ffffff;
+  --chart-line: #cfc4b2;
+  --chart-line-outer: #d4c9b8;
+  --chart-line-cell: #d9d0c1;
+  --chart-line-soft: #e6ded0;
+  --chart-line-nak: #e4ddd0;
+  --chart-panel-stroke: #ddd3c2;
+  --chart-diamond: #bfa988;
+  --chart-lagna-fill: #f6f0e4;
+  --chart-badge-bg: #ffffff;
+  --chart-badge-active: #f5efe4;
+  --chart-badge-stroke-active: #a67f43;
+  --chart-badge-orb-stroke: #1a1815;
+  --chart-rashi-ink: #9b9183;
+  --chart-rashi-south: #8a8073;
+  --chart-rashi-east: #968b7d;
+  --chart-rashi-lagna: #8c6730;
+  --chart-house-muted: #aea495;
+  --chart-title-ink: #1a1815;
+  --chart-sub-ink: #6b645a;
+  --chart-accent-ink: #a67f43;
+  --chart-asc-bg: #f5efe4;
+  --chart-asc-ink: #7c5d29;
+  --chart-retro-ink: #9e2a2b;
+  --chart-combust-ink: #b45309;
+
+  /* Theme-aware planet text inks (exact PLANET_META light values) */
+  --p-ink-lagna-a: #7c5d29;
+  --p-ink-lagna-n: #7c5d29;
+  --p-ink-sun-a: #9a5b06;
+  --p-ink-sun-n: #b4420b;
+  --p-ink-moon-a: #4a4e57;
+  --p-ink-moon-n: #475569;
+  --p-ink-mars-a: #854420;
+  --p-ink-mars-n: #9e1f1e;
+  --p-ink-mercury-a: #484540;
+  --p-ink-mercury-n: #116641;
+  --p-ink-jupiter-a: #7a5b37;
+  --p-ink-jupiter-n: #916300;
+  --p-ink-venus-a: #6f5e41;
+  --p-ink-venus-n: #963d60;
+  --p-ink-saturn-a: #725c32;
+  --p-ink-saturn-n: #1e2f66;
+  --p-ink-rahu-a: #364152;
+  --p-ink-rahu-n: #353852;
+  --p-ink-ketu-a: #694d33;
+  --p-ink-ketu-n: #6a4725;
+  --p-ink-uranus-a: #2a6a73;
+  --p-ink-uranus-n: #256773;
+  --p-ink-neptune-a: #2b4e78;
+  --p-ink-neptune-n: #233f69;
+  --p-ink-pluto-a: #5b3e30;
+  --p-ink-pluto-n: #4d3631;
 }
 
 @theme inline {
@@ -66,6 +125,535 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+/* ============================================================================
+   Midnight Observatory Dark Mode (strictly screen-only; print stays white A4)
+   ============================================================================ */
+@media screen {
+  html.dark {
+    color-scheme: dark;
+    --bg-canvas: #0d1016;
+    --bg-surface: #151922;
+    --bg-subtle: #1b202b;
+    --border-hairline: #262c3a;
+    --border-strong: #363e52;
+    --ink-primary: #efeae0;
+    --ink-secondary: #b6b0a4;
+    --ink-muted: #8d877b;
+    --accent-gold: #d4ad6a;
+    --accent-gold-soft: #262118;
+
+    /* Chart SVG palette (midnight slate & antique gold) */
+    --chart-bg: #121620;
+    --chart-panel: #171c28;
+    --chart-ring-alt: #161b26;
+    --chart-ring-core: #11151e;
+    --chart-line: #323b4e;
+    --chart-line-outer: #3a4459;
+    --chart-line-cell: #2f384a;
+    --chart-line-soft: #272f40;
+    --chart-line-nak: #262e3e;
+    --chart-panel-stroke: #343d51;
+    --chart-diamond: #a98b55;
+    --chart-lagna-fill: #262017;
+    --chart-badge-bg: #1d2331;
+    --chart-badge-active: #2e2618;
+    --chart-badge-stroke-active: #d4ad6a;
+    --chart-badge-orb-stroke: #e2e8f0;
+    --chart-rashi-ink: #8e96a6;
+    --chart-rashi-south: #9aa2b2;
+    --chart-rashi-east: #929aab;
+    --chart-rashi-lagna: #e2be7d;
+    --chart-house-muted: #767f92;
+    --chart-title-ink: #efeae0;
+    --chart-sub-ink: #a7a196;
+    --chart-accent-ink: #d4ad6a;
+    --chart-asc-bg: #2a2316;
+    --chart-asc-ink: #e7c88d;
+    --chart-retro-ink: #f87171;
+    --chart-combust-ink: #fbbf24;
+
+    /* High-contrast luminous planet text inks for dark badges & tables */
+    --p-ink-lagna-a: #e2be7d;
+    --p-ink-lagna-n: #e2be7d;
+    --p-ink-sun-a: #fbbf24;
+    --p-ink-sun-n: #fb923c;
+    --p-ink-moon-a: #d1d5db;
+    --p-ink-moon-n: #e2e8f0;
+    --p-ink-mars-a: #e09169;
+    --p-ink-mars-n: #f87171;
+    --p-ink-mercury-a: #c2beb8;
+    --p-ink-mercury-n: #4ade80;
+    --p-ink-jupiter-a: #dfc098;
+    --p-ink-jupiter-n: #facc15;
+    --p-ink-venus-a: #ede1ca;
+    --p-ink-venus-n: #f48fb1;
+    --p-ink-saturn-a: #dec596;
+    --p-ink-saturn-n: #93b4f8;
+    --p-ink-rahu-a: #a5b4cf;
+    --p-ink-rahu-n: #a9add8;
+    --p-ink-ketu-a: #d6b28f;
+    --p-ink-ketu-n: #deb07c;
+    --p-ink-uranus-a: #7cd4e0;
+    --p-ink-uranus-n: #67e8f9;
+    --p-ink-neptune-a: #8ab4f0;
+    --p-ink-neptune-n: #7eb0f5;
+    --p-ink-pluto-a: #d4aa94;
+    --p-ink-pluto-n: #c9a69d;
+  }
+
+  html.dark body,
+  html.dark .celestial-backdrop {
+    background-color: #0d1016;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(212, 173, 106, 0.08) 0%, transparent 42%),
+      radial-gradient(circle at 84% 8%, rgba(92, 134, 171, 0.09) 0%, transparent 44%),
+      radial-gradient(circle at 50% 95%, rgba(166, 127, 67, 0.05) 0%, transparent 45%);
+    color: #efeae0;
+  }
+
+  html.dark select option {
+    background-color: #151922;
+    color: #efeae0;
+  }
+
+  /* Custom subtle dark scrollbars */
+  html.dark ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  html.dark ::-webkit-scrollbar-track {
+    background: #0d1016;
+  }
+  html.dark ::-webkit-scrollbar-thumb {
+    background: #2b3344;
+    border-radius: 9999px;
+    border: 2px solid #0d1016;
+  }
+  html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #3d475e;
+  }
+
+  html.dark input:focus-visible,
+  html.dark select:focus-visible,
+  html.dark button:focus-visible,
+  html.dark a:focus-visible {
+    outline-color: rgba(212, 173, 106, 0.65);
+  }
+
+  /* ---------- Surfaces & Backgrounds ---------- */
+  html.dark :is(
+    .bg-white,
+    .bg-white\/95,
+    .bg-white\/90
+  ):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: #151922;
+  }
+
+  html.dark :is(
+    .bg-white\/85,
+    .bg-white\/80,
+    .bg-white\/75
+  ):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(21, 25, 34, 0.88);
+  }
+
+  /* Primary glass / surface cards */
+  html.dark .bg-white\/95:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(21, 25, 34, 0.96);
+  }
+  html.dark .bg-white\/90:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(21, 25, 34, 0.92);
+  }
+
+  /* Dasha timeline code pills use bg-white/75 inside colored planet spans */
+  html.dark button > span.bg-white\/75:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(13, 16, 22, 0.86);
+    color: #efeae0;
+  }
+
+  html.dark :is(
+    .bg-\[\#faf8f4\],
+    .bg-\[\#fcfbf8\],
+    .bg-\[\#fcfaf6\]
+  ):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: #10141c;
+  }
+
+  html.dark .bg-\[\#faf8f4\]\/92:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(13, 16, 22, 0.88);
+  }
+
+  html.dark .bg-\[\#faf8f4\]\/70:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(16, 20, 28, 0.78);
+  }
+
+  html.dark :is(
+    .bg-\[\#f5f3ef\],
+    .bg-\[\#f4f2ee\],
+    .bg-\[\#f3f0ea\],
+    .bg-\[\#f3efe8\],
+    .bg-\[\#f5f1e8\]
+  ):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: #1b202b;
+  }
+
+  html.dark :is(
+    .bg-\[\#faf5ec\],
+    .bg-\[\#f8f3e9\],
+    .bg-\[\#f7f2e8\],
+    .bg-\[\#f5efe4\],
+    .bg-\[\#efe8da\]
+  ):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: #252017;
+  }
+
+  html.dark :is(
+    .bg-\[\#f5efe4\]\/80,
+    .bg-\[\#f5efe4\]\/70
+  ):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(38, 33, 23, 0.82);
+  }
+
+  html.dark .bg-\[\#fdf4e3\]:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: #2a2114;
+  }
+
+  html.dark .bg-\[\#eef1f5\]:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: #1b2230;
+  }
+
+  /* Modal backdrop scrims must stay dark translucent */
+  html.dark :is(
+    .bg-\[\#1a1815\]\/35,
+    .bg-\[\#1a1815\]\/40
+  ):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(4, 6, 10, 0.72);
+  }
+
+  /* Inverted primary CTAs, active tabs & highlight badges */
+  html.dark .bg-\[\#1a1815\]:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: #d4ad6a;
+    color: #12151c;
+  }
+
+  html.dark .bg-\[\#1a1815\] :is(.text-\[\#d8bd8c\], .text-\[\#faf8f4\], .text-\[\#f5efe4\], .text-white):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    color: #12151c;
+  }
+
+  html.dark .bg-\[\#a67f43\]:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: #d4ad6a;
+  }
+
+  /* Semantic soft status tints */
+  html.dark .bg-emerald-50:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(16, 185, 129, 0.14);
+  }
+  html.dark .bg-emerald-50\/40:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(16, 185, 129, 0.08);
+  }
+  html.dark .bg-emerald-100\/70:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(16, 185, 129, 0.22);
+  }
+  html.dark .bg-amber-50:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(245, 158, 11, 0.14);
+  }
+  html.dark .bg-amber-50\/40:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(245, 158, 11, 0.08);
+  }
+  html.dark .bg-amber-100:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(245, 158, 11, 0.22);
+  }
+  html.dark :is(.bg-rose-50, .bg-red-50):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(244, 63, 94, 0.14);
+  }
+  html.dark .bg-rose-50\/30:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(244, 63, 94, 0.08);
+  }
+  html.dark .bg-rose-100\/70:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(244, 63, 94, 0.22);
+  }
+  html.dark .bg-sky-50:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(56, 189, 248, 0.14);
+  }
+
+  /* ---------- Borders & Dividers ---------- */
+  html.dark :is(
+    .border-\[\#e6e0d5\],
+    .border-\[\#ebe5da\],
+    .border-\[\#ece6da\],
+    .border-\[\#eee8dc\],
+    .border-\[\#eee9df\],
+    .border-\[\#efeae1\],
+    .border-\[\#f0ebe2\],
+    .border-\[\#f2eee6\],
+    .border-\[\#f2eee7\],
+    .border-\[\#ded8ce\],
+    .border-\[\#e0d9cc\]
+  ):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    border-color: #262c3a;
+  }
+
+  html.dark .border-\[\#e6e0d5\]\/80:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    border-color: rgba(38, 44, 58, 0.8);
+  }
+
+  html.dark :is(
+    .border-\[\#d4c9b8\],
+    .border-\[\#d8d0c1\],
+    .border-\[\#d9d0c1\],
+    .border-\[\#d6dde6\]
+  ):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    border-color: #363e52;
+  }
+
+  html.dark :is(
+    .border-\[\#c3ab82\],
+    .border-\[\#cbb894\],
+    .border-\[\#d6c49f\],
+    .border-\[\#d7c29e\],
+    .border-\[\#dfd1b8\],
+    .border-\[\#dfd5c3\],
+    .border-\[\#dfd7c8\],
+    .border-\[\#e0cfa9\],
+    .border-\[\#e0d6c5\],
+    .border-\[\#e2d4b8\],
+    .border-\[\#e2d8c5\],
+    .border-\[\#e2d9c9\],
+    .border-\[\#e6decb\],
+    .border-\[\#edd9b1\]
+  ):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    border-color: #4d412c;
+  }
+
+  html.dark :is(
+    .border-\[\#a67f43\],
+    .border-\[\#b08d57\]
+  ):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    border-color: #b89455;
+  }
+
+  html.dark .border-\[\#1a1815\]:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    border-color: #d4ad6a;
+  }
+
+  html.dark .border-white\/50:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    border-color: rgba(13, 16, 22, 0.55);
+  }
+
+  html.dark :is(.border-emerald-200):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    border-color: rgba(52, 211, 153, 0.35);
+  }
+  html.dark :is(.border-amber-200):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    border-color: rgba(251, 191, 36, 0.35);
+  }
+  html.dark :is(.border-rose-200, .border-red-200):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    border-color: rgba(251, 113, 133, 0.35);
+  }
+  html.dark :is(.border-sky-200):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    border-color: rgba(56, 189, 248, 0.35);
+  }
+
+  html.dark :is(.divide-\[\#f2eee6\], .divide-\[\#f3efe8\]):not(#jeevachakra-print-root, #jeevachakra-print-root *) > * {
+    border-color: #232936;
+  }
+
+  /* Also ensure Tailwind v4 divide-y/x color token itself matches dark hairlines */
+  html.dark :is(.divide-\[\#f2eee6\], .divide-\[\#f3efe8\]):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    --tw-divide-y-reverse: 0;
+    border-color: #232936;
+  }
+
+  /* ---------- Typography & Inks ---------- */
+  html.dark :is(
+    .text-\[\#1a1815\],
+    .text-\[\#3c3832\]
+  ):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    color: #efeae0;
+  }
+
+  html.dark :is(
+    .text-\[\#58524a\],
+    .text-\[\#4a5568\],
+    .text-\[\#6b645a\]
+  ):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    color: #b6b0a4;
+  }
+
+  html.dark :is(
+    .text-\[\#827b71\],
+    .text-\[\#a8a095\],
+    .text-\[\#b5ac9f\],
+    .text-\[\#c2b9aa\]
+  ):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    color: #8f8a7f;
+  }
+
+  html.dark :is(
+    .text-\[\#a67f43\],
+    .text-\[\#8c6730\],
+    .text-\[\#7c5d29\],
+    .text-\[\#6a4e26\],
+    .text-\[\#6b4f22\],
+    .text-\[\#a16207\]
+  ):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    color: #d9b676;
+  }
+
+  html.dark .text-\[\#9e2a2b\]:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    color: #f87171;
+  }
+
+  html.dark .text-\[\#b45309\]:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    color: #fbbf24;
+  }
+
+  /* Inverted button / pill labels flip dark ink on antique gold */
+  html.dark :is(
+    .bg-\[\#1a1815\].text-\[\#faf8f4\],
+    .bg-\[\#1a1815\].text-\[\#f5efe4\],
+    .bg-\[\#1a1815\].text-white
+  ):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    color: #12151c;
+  }
+
+  /* Active primary tab text over layoutId pill */
+  html.dark nav button.text-\[\#faf8f4\]:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    color: #12151c;
+  }
+
+  /* Status text tokens */
+  html.dark :is(.text-emerald-700, .text-emerald-800, .text-emerald-900):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    color: #6ee7b7;
+  }
+  html.dark :is(.text-amber-700, .text-amber-800, .text-amber-900):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    color: #fcd34d;
+  }
+  html.dark :is(.text-rose-700, .text-rose-800, .text-rose-900, .text-red-700):not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    color: #fda4af;
+  }
+  html.dark .text-sky-800:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    color: #7dd3fc;
+  }
+
+  /* Input placeholders */
+  html.dark .placeholder\:text-\[\#a8a095\]::placeholder {
+    color: #75726a;
+  }
+
+  /* ---------- Interactive Hover & Focus States ---------- */
+  html.dark :is(
+    .hover\:bg-\[\#f5efe4\],
+    .hover\:bg-\[\#f7f2e8\],
+    .hover\:bg-\[\#f3efe8\]
+  ):hover:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: #262118;
+  }
+
+  html.dark .hover\:bg-\[\#fcfaf6\]:hover:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: #1a1f2b;
+  }
+
+  html.dark .hover\:bg-white:hover:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: #1e2432;
+  }
+
+  html.dark .hover\:bg-\[\#2c2822\]:hover:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: #e0be80;
+  }
+
+  html.dark .hover\:bg-red-50:hover:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: rgba(244, 63, 94, 0.16);
+  }
+
+  html.dark .hover\:text-\[\#1a1815\]:hover:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    color: #efeae0;
+  }
+
+  html.dark .hover\:text-red-700:hover:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    color: #fda4af;
+  }
+
+  html.dark .group:hover .group-hover\:text-\[\#7c5d29\]:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    color: #e5c687;
+  }
+
+  html.dark :is(
+    .hover\:border-\[\#b08d57\],
+    .hover\:border-\[\#cbb894\],
+    .hover\:border-\[\#c3ab82\],
+    .hover\:border-\[\#b9a074\]
+  ):hover:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    border-color: #b89455;
+  }
+
+  html.dark .focus\:bg-white:focus:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    background-color: #181d28;
+  }
+
+  html.dark .focus\:border-\[\#b08d57\]:focus:not(#jeevachakra-print-root, #jeevachakra-print-root *) {
+    border-color: #d4ad6a;
+  }
+}
+
+/* Keep the print preview / A4 PDF strictly crisp white paper even in dark mode */
+#jeevachakra-print-root {
+  color-scheme: light;
+  --chart-bg: #fdfcf9;
+  --chart-panel: #faf6ef;
+  --chart-ring-alt: #faf7f1;
+  --chart-ring-core: #ffffff;
+  --chart-line: #cfc4b2;
+  --chart-line-outer: #d4c9b8;
+  --chart-line-cell: #d9d0c1;
+  --chart-line-soft: #e6ded0;
+  --chart-line-nak: #e4ddd0;
+  --chart-panel-stroke: #ddd3c2;
+  --chart-diamond: #bfa988;
+  --chart-lagna-fill: #f6f0e4;
+  --chart-badge-bg: #ffffff;
+  --chart-badge-active: #f5efe4;
+  --chart-badge-stroke-active: #a67f43;
+  --chart-badge-orb-stroke: #1a1815;
+  --chart-rashi-ink: #9b9183;
+  --chart-rashi-south: #8a8073;
+  --chart-rashi-east: #968b7d;
+  --chart-rashi-lagna: #8c6730;
+  --chart-house-muted: #aea495;
+  --chart-title-ink: #1a1815;
+  --chart-sub-ink: #6b645a;
+  --chart-accent-ink: #a67f43;
+  --chart-asc-bg: #f5efe4;
+  --chart-asc-ink: #7c5d29;
+  --chart-retro-ink: #9e2a2b;
+  --chart-combust-ink: #b45309;
+  --p-ink-lagna-a: #7c5d29;
+  --p-ink-lagna-n: #7c5d29;
+  --p-ink-sun-a: #9a5b06;
+  --p-ink-sun-n: #b4420b;
+  --p-ink-moon-a: #4a4e57;
+  --p-ink-moon-n: #475569;
+  --p-ink-mars-a: #854420;
+  --p-ink-mars-n: #9e1f1e;
+  --p-ink-mercury-a: #484540;
+  --p-ink-mercury-n: #116641;
+  --p-ink-jupiter-a: #7a5b37;
+  --p-ink-jupiter-n: #916300;
+  --p-ink-venus-a: #6f5e41;
+  --p-ink-venus-n: #963d60;
+  --p-ink-saturn-a: #725c32;
+  --p-ink-saturn-n: #1e2f66;
+  --p-ink-rahu-a: #364152;
+  --p-ink-rahu-n: #353852;
+  --p-ink-ketu-a: #694d33;
+  --p-ink-ketu-n: #6a4725;
+  --p-ink-uranus-a: #2a6a73;
+  --p-ink-uranus-n: #256773;
+  --p-ink-neptune-a: #2b4e78;
+  --p-ink-neptune-n: #233f69;
+  --p-ink-pluto-a: #5b3e30;
+  --p-ink-pluto-n: #4d3631;
+}
+
 /* Clean print stylesheet for Kundli reports */
 @media print {
   @page {
@@ -95,6 +683,7 @@ a:focus-visible {
     background: #ffffff !important;
     background-image: none !important;
     color: #1a1815 !important;
+    color-scheme: light !important;
     overflow: visible !important;
   }
 

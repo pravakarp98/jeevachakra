@@ -296,8 +296,11 @@ export interface YogaResult {
   sanskrit?: string;
   category: 'Auspicious' | 'Raja Yoga' | 'Dhana' | 'Mahapurusha' | 'Dosha' | 'Special';
   present: boolean;
+  cancelled?: boolean;
   strength: 'Strong' | 'Moderate' | 'Mild';
   planets: PlanetId[];
+  rule?: string;
+  trigger?: string;
   description: string;
 }
 

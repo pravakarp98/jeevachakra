@@ -19,7 +19,7 @@ import {
   Sunrise,
   Sunset,
 } from 'lucide-react';
-import { PLANET_META, RASHIS, getPlanetTextColor } from '@/lib/celestial-data';
+import { PLANET_META, RASHIS, getPlanetTextColorVar } from '@/lib/celestial-data';
 import { LOCALES, LocaleId, getTranslations, readStoredLocale, writeStoredLocale } from '@/lib/i18n';
 import { isChartSaved, saveChartLocally } from '@/lib/saved-charts';
 import { buildChartQuery, formatCoords } from '@/lib/timezone';
@@ -56,6 +56,7 @@ import { KundliChart } from './KundliChart';
 import { PlanetOrb } from './PlanetOrb';
 import { ChartDetailModal, PlanetDetailModal } from './ReportModals';
 import { ChartExportButtons } from './ChartExportButton';
+import { ThemeToggle } from './ThemeToggle';
 import { PRINT_PRESETS, PrintDialog, PrintSectionId } from './PrintDialog';
 import { PrintableReport } from './PrintableReport';
 import { ReportsTab } from './tabs/ReportsTab';
@@ -64,8 +65,9 @@ import { StrengthsTab } from './tabs/StrengthsTab';
 import { DashaTab } from './tabs/DashaTab';
 import { TimingTab } from './tabs/TimingTab';
 import { SystemsTab } from './tabs/SystemsTab';
+import { YogasTab } from './tabs/YogasTab';
 
-type TabGroup = 'overview' | 'reports' | 'charts' | 'strengths' | 'dasha' | 'timing' | 'systems';
+type TabGroup = 'overview' | 'reports' | 'charts' | 'strengths' | 'yogas' | 'dasha' | 'timing' | 'systems';
 
 const CHART_STYLES: Array<{ id: ChartStyle; label: string }> = [
   { id: 'north', label: 'North' },
@@ -242,6 +244,7 @@ export function ReportView({ report }: { report: KundliReport }) {
     { id: 'reports', label: t.navReports },
     { id: 'charts', label: t.navCharts },
     { id: 'strengths', label: t.navStrengths },
+    { id: 'yogas', label: t.navYogas },
     { id: 'dasha', label: t.navDasha },
     { id: 'timing', label: t.navTiming },
     { id: 'systems', label: t.navSystems },
@@ -326,6 +329,8 @@ export function ReportView({ report }: { report: KundliReport }) {
               <Palette className="w-3.5 h-3.5 text-[#a67f43]" />
               <span className="hidden lg:inline">{colorMode === 'astronomical' ? t.trueColor : t.navagraha}</span>
             </button>
+
+            <ThemeToggle compact />
 
             <button
               type="button"
@@ -522,11 +527,72 @@ export function ReportView({ report }: { report: KundliReport }) {
                       }`}
                     >
                       <PlanetOrb id={p.id} size={14} mode={colorMode} />
-                      <span className="font-semibold" style={{ color: getPlanetTextColor(p.id, colorMode) }}>{p.code}</span>
+                      <span className="font-semibold" style={{ color: getPlanetTextColorVar(p.id, colorMode) }}>{p.code}</span>
                       <span className="text-[#58524a] hidden sm:inline">{p.id === 'Lagna' ? 'Lagna' : p.id}</span>
                     </button>
                   ))}
                 </div>
+
+                {/* Active Classical Yogas Quick Highlight Strip */}
+                {(() => {
+                  const activeHeadline = report.yogas.filter(
+                    (y) =>
+                      y.category !== 'Dosha' &&
+                      !y.cancelled &&
+                      y.id !== 'papa-kartari-lagna' &&
+                      y.id !== 'guru-chandala' &&
+                      y.id !== 'shakata-yoga',
+                  );
+                  if (!activeHeadline.length) return null;
+                  const shown = activeHeadline.slice(0, 7);
+                  const remaining = activeHeadline.length - shown.length;
+                  return (
+                    <section className="rounded-2xl border border-[#e6e0d5] bg-white p-4 sm:p-5 space-y-3 print-break-inside-avoid">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <Sparkles className="w-4 h-4 text-[#a67f43]" />
+                          <h3 className="font-serif text-xl font-semibold text-[#1a1815]">
+                            Active Yogas ({activeHeadline.length})
+                          </h3>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setActiveGroup('yogas')}
+                          className="text-xs font-medium text-[#7c5d29] hover:text-[#1a1815] transition-colors cursor-pointer print-hide"
+                        >
+                          View all yogas &amp; checks →
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {shown.map((y) => (
+                          <button
+                            key={y.id}
+                            type="button"
+                            onClick={() => setActiveGroup('yogas')}
+                            title={y.description}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[#e2d4b8] bg-[#f5efe4] hover:border-[#b08d57] px-3 py-1 text-xs font-medium text-[#7c5d29] cursor-pointer transition-colors"
+                          >
+                            <span className="flex -space-x-1 shrink-0">
+                              {y.planets.slice(0, 2).map((pid) => (
+                                <PlanetOrb key={pid} id={pid} size={13} mode={colorMode} />
+                              ))}
+                            </span>
+                            <span>{y.name}</span>
+                          </button>
+                        ))}
+                        {remaining > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => setActiveGroup('yogas')}
+                            className="inline-flex items-center rounded-full border border-[#e6e0d5] bg-[#faf8f4] hover:bg-[#f5efe4] px-3 py-1 text-xs font-medium text-[#58524a] cursor-pointer"
+                          >
+                            +{remaining} more
+                          </button>
+                        )}
+                      </div>
+                    </section>
+                  );
+                })()}
 
                 {/* Enhanced Planetary Positions Table (incl. Star/Sub/SS Lord + Avastha) */}
                 <section className="rounded-2xl border border-[#e6e0d5] bg-white overflow-hidden print-break-inside-avoid">
@@ -767,6 +833,11 @@ export function ReportView({ report }: { report: KundliReport }) {
                 prasthara={prasthara}
                 aspects={aspects}
               />
+            )}
+
+            {/* ================= 5. YOGAS (Classical BPHS Yogas & Checks) ================= */}
+            {activeGroup === 'yogas' && (
+              <YogasTab report={report} colorMode={colorMode} />
             )}
 
             {/* ================= 5. DASHA (Vimshottari, Yogini, Chara) ================= */}

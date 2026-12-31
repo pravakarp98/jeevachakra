@@ -612,7 +612,7 @@ export function PrintableReport({
             <div className="grid grid-cols-2 gap-1.5 text-[8px]">
               {report.yogas.map((y) => (
                 <div key={y.id} className="print-avoid-break border border-[#ebe5da] rounded px-2 py-1">
-                  <strong>{y.name}</strong> ({y.category} · {y.strength}): {y.description}
+                  <strong>{y.name}</strong>{y.sanskrit ? ` (${y.sanskrit})` : ''} · {y.category} · {y.cancelled ? 'Cancelled (Bhanga)' : y.strength}: {y.description}
                 </div>
               ))}
             </div>
