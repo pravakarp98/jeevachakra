@@ -19,13 +19,44 @@ function downloadBlob(blob: Blob, name: string) {
   URL.revokeObjectURL(url);
 }
 
+/**
+ * Resolves `var(--...)` references in SVG fill/stroke attributes and font-family
+ * against live computed styles so exported SVG/PNG files look crisp standalone
+ * in both light and dark modes.
+ */
+function buildStandaloneSvg(svg: SVGSVGElement): { clone: SVGSVGElement; isDark: boolean } {
+  const isDark = document.documentElement.classList.contains('dark');
+  const rootStyle = getComputedStyle(document.documentElement);
+  const resolveVars = (raw: string): string =>
+    raw.replace(/var\((--[a-z0-9-]+)(?:,\s*([^)]+))?\)/gi, (_m, name: string, fallback?: string) => {
+      const val = rootStyle.getPropertyValue(name).trim();
+      return val || fallback || '';
+    });
+
+  const clone = svg.cloneNode(true) as SVGSVGElement;
+  clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+
+  const elements = [clone, ...Array.from(clone.querySelectorAll('*'))];
+  for (const el of elements) {
+    for (const attr of ['fill', 'stroke', 'font-family']) {
+      const val = el.getAttribute(attr);
+      if (val && val.includes('var(')) {
+        const resolved = resolveVars(val);
+        if (resolved) el.setAttribute(attr, resolved);
+      }
+    }
+  }
+  return { clone, isDark };
+}
+
 export function ChartExportButtons({ containerRef, filename }: ChartExportProps) {
   const getSvg = () => containerRef.current?.querySelector('svg') ?? null;
 
   const handleSvg = () => {
     const svg = getSvg();
     if (!svg) return;
-    const serialized = new XMLSerializer().serializeToString(svg);
+    const { clone } = buildStandaloneSvg(svg);
+    const serialized = new XMLSerializer().serializeToString(clone);
     const blob = new Blob([serialized], { type: 'image/svg+xml;charset=utf-8' });
     downloadBlob(blob, `${filename}.svg`);
   };
@@ -38,7 +69,7 @@ export function ChartExportButtons({ containerRef, filename }: ChartExportProps)
     const height = vb && vb.height ? vb.height : 500;
     const scale = 2.4;
 
-    const clone = svg.cloneNode(true) as SVGSVGElement;
+    const { clone, isDark } = buildStandaloneSvg(svg);
     clone.setAttribute('width', String(width * scale));
     clone.setAttribute('height', String(height * scale));
     const serialized = new XMLSerializer().serializeToString(clone);
@@ -52,7 +83,7 @@ export function ChartExportButtons({ containerRef, filename }: ChartExportProps)
       canvas.height = height * scale;
       const ctx = canvas.getContext('2d');
       if (ctx) {
-        ctx.fillStyle = '#faf8f4';
+        ctx.fillStyle = isDark ? '#0d1016' : '#faf8f4';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         canvas.toBlob((pngBlob) => {

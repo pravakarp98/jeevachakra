@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { BrandMark } from './ChartIcons';
 import { PlanetOrb } from './PlanetOrb';
+import { ThemeToggle } from './ThemeToggle';
 import {
   SAMPLE_CHARTS,
   formatCityLabel,
@@ -295,6 +296,7 @@ export function HomeForm() {
               ))}
             </select>
           </label>
+          <ThemeToggle compact />
         </div>
       </header>
 
@@ -379,7 +381,7 @@ export function HomeForm() {
         >
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-[#e6e0d5] bg-white/95 backdrop-blur-md p-5 sm:p-8 shadow-[0_12px_40px_-20px_rgba(26,24,21,0.14)] space-y-5"
+            className="relative z-30 rounded-2xl border border-[#e6e0d5] bg-white/95 p-5 sm:p-8 shadow-[0_12px_40px_-20px_rgba(26,24,21,0.14)] space-y-5"
           >
             <div className="flex items-center justify-between border-b border-[#efeae1] pb-4">
               <div>
@@ -492,12 +494,12 @@ export function HomeForm() {
               <AnimatePresence>
                 {dropdownOpen && suggestions.length > 0 && (
                   <motion.ul
-                    initial={{ opacity: 0, y: 4 }}
+                    initial={{ opacity: 1, y: -3 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 4 }}
-                    transition={{ duration: 0.16 }}
+                    exit={{ opacity: 0, y: -3 }}
+                    transition={{ duration: 0.12 }}
                     role="listbox"
-                    className="absolute z-30 mt-1.5 w-full max-h-64 overflow-auto rounded-xl border border-[#e0d9cc] bg-white shadow-xl divide-y divide-[#f3efe8]"
+                    className="absolute z-50 mt-1.5 w-full max-h-[240px] overflow-auto rounded-xl border border-[#e0d9cc] bg-white shadow-2xl divide-y divide-[#f3efe8]"
                   >
                     {suggestions.map((city, idx) => (
                       <li key={`${city.name}-${city.latitude}-${idx}`}>
@@ -674,7 +676,7 @@ export function HomeForm() {
 
           {/* Local Browser Saved Charts (No Account Needed) */}
           {savedCharts.length > 0 && (
-            <div className="mt-4 rounded-2xl border border-[#e6e0d5] bg-white/90 p-4 space-y-2.5">
+            <div className="relative z-0 mt-4 rounded-2xl border border-[#e6e0d5] bg-white/90 p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7c5d29]">
                   <Bookmark className="w-3.5 h-3.5" />

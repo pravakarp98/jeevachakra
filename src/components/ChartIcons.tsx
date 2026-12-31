@@ -103,7 +103,7 @@ export function TithiPhaseIcon({
 
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <circle cx={cx} cy={cy} r={r} fill="#363940" stroke="#52525B" strokeWidth="1.2" />
+      <circle cx={cx} cy={cy} r={r} fill="#363940" stroke="#6B7280" strokeWidth="1.2" />
       {litPath && <path d={litPath} fill="#F4F1EA" />}
     </svg>
   );
@@ -125,7 +125,7 @@ export function BrandMark({ size = 28, className = '' }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
       <circle cx="16" cy="16" r="13.5" stroke="#A67F43" strokeWidth="1.2" strokeOpacity="0.7" />
-      <path d="M16 3.5L28.5 16L16 28.5L3.5 16L16 3.5Z" stroke="#1A1815" strokeWidth="1.2" strokeOpacity="0.75" />
+      <path d="M16 3.5L28.5 16L16 28.5L3.5 16L16 3.5Z" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.75" />
       <rect x="9.7" y="9.7" width="12.6" height="12.6" stroke="#A67F43" strokeWidth="1" strokeOpacity="0.55" />
       <circle cx="16" cy="16" r="2.5" fill="#A67F43" />
     </svg>

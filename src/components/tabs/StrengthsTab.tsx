@@ -444,8 +444,13 @@ export function StrengthsTab({
                 <div key={y.id} className="rounded-2xl border border-[#e6e0d5] bg-white p-5 space-y-2.5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#a67f43]">{y.category} · {y.strength}</p>
-                      <h3 className="font-serif text-xl font-semibold text-[#1a1815]">{y.name}</h3>
+                      <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#a67f43]">
+                        {y.category} · {y.cancelled ? 'Cancelled (Bhanga)' : y.strength}
+                      </p>
+                      <h3 className="font-serif text-xl font-semibold text-[#1a1815]">
+                        {y.name}
+                        {y.sanskrit && <span className="ml-1.5 text-xs font-sans font-normal text-[#827b71]">{y.sanskrit}</span>}
+                      </h3>
                     </div>
                     <div className="flex -space-x-1 shrink-0">
                       {y.planets.map((pid) => <PlanetOrb key={pid} id={pid} size={22} mode={colorMode} />)}

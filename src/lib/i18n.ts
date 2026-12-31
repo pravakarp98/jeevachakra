@@ -28,6 +28,7 @@ type TranslationKeys = {
   navReports: string;
   navCharts: string;
   navStrengths: string;
+  navYogas: string;
   navDasha: string;
   navTiming: string;
   navSystems: string;
@@ -61,6 +62,7 @@ const EN: TranslationKeys = {
   navReports: 'Reports',
   navCharts: 'Charts',
   navStrengths: 'Strengths',
+  navYogas: 'Yogas',
   navDasha: 'Dasha',
   navTiming: 'Timing',
   navSystems: 'Systems',
@@ -91,6 +93,7 @@ const OVERRIDES: Record<Exclude<LocaleId, 'en'>, Partial<TranslationKeys>> = {
     navReports: 'रिपोर्ट',
     navCharts: 'कुंडलियाँ',
     navStrengths: 'बल एवं योग',
+    navYogas: 'योग',
     navDasha: 'दशा',
     navTiming: 'गोचर एवं वर्षफल',
     navSystems: 'प्रणालियाँ',
@@ -117,6 +120,7 @@ const OVERRIDES: Record<Exclude<LocaleId, 'en'>, Partial<TranslationKeys>> = {
     navReports: 'அறிக்கைகள்',
     navCharts: 'கட்டங்கள்',
     navStrengths: 'பலம் & யோகம்',
+    navYogas: 'யோகங்கள்',
     navDasha: 'தசை',
     navTiming: 'கோசாரம்',
     navSystems: 'முறைகள்',
@@ -141,6 +145,7 @@ const OVERRIDES: Record<Exclude<LocaleId, 'en'>, Partial<TranslationKeys>> = {
     navReports: 'నివేదికలు',
     navCharts: 'చక్రాలు',
     navStrengths: 'బలం & యోగాలు',
+    navYogas: 'యోగాలు',
     navDasha: 'దశ',
     navTiming: 'గోచారం',
     navSystems: 'పద్ధతులు',
@@ -164,6 +169,7 @@ const OVERRIDES: Record<Exclude<LocaleId, 'en'>, Partial<TranslationKeys>> = {
     navReports: 'প্রতিবেদন',
     navCharts: 'ছকসমূহ',
     navStrengths: 'বল ও যোগ',
+    navYogas: 'যোগসমূহ',
     navDasha: 'দশা',
     navTiming: 'গোচর',
     navSystems: 'পদ্ধতি',
@@ -187,6 +193,7 @@ const OVERRIDES: Record<Exclude<LocaleId, 'en'>, Partial<TranslationKeys>> = {
     navReports: 'અહેવાલો',
     navCharts: 'કુંડળીઓ',
     navStrengths: 'બળ અને યોગ',
+    navYogas: 'યોગ',
     navDasha: 'દશા',
     navTiming: 'ગોચર',
     navSystems: 'પદ્ધતિઓ',
@@ -210,6 +217,7 @@ const OVERRIDES: Record<Exclude<LocaleId, 'en'>, Partial<TranslationKeys>> = {
     navReports: 'ವರದಿಗಳು',
     navCharts: 'ಕುಂಡಲಿಗಳು',
     navStrengths: 'ಬಲ & ಯೋಗ',
+    navYogas: 'ಯೋಗಗಳು',
     navDasha: 'ದಶಾ',
     navTiming: 'ಗೋಚಾರ',
     navSystems: 'ಪದ್ಧತಿಗಳು',
@@ -233,6 +241,7 @@ const OVERRIDES: Record<Exclude<LocaleId, 'en'>, Partial<TranslationKeys>> = {
     navReports: 'റിപ്പോർട്ടുകൾ',
     navCharts: 'ചക്രങ്ങൾ',
     navStrengths: 'ബലം & യോഗം',
+    navYogas: 'യോഗങ്ങൾ',
     navDasha: 'ദശ',
     navTiming: 'ഗോചാരം',
     navSystems: 'രീതികൾ',
@@ -256,6 +265,7 @@ const OVERRIDES: Record<Exclude<LocaleId, 'en'>, Partial<TranslationKeys>> = {
     navReports: 'अहवाल',
     navCharts: 'कुंडल्या',
     navStrengths: 'बळ व योग',
+    navYogas: 'योग',
     navDasha: 'दशा',
     navTiming: 'गोचर व वर्षफल',
     navSystems: 'पद्धती',

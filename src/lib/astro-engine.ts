@@ -21,6 +21,7 @@ import {
   AshtakavargaContributor,
 } from './celestial-data';
 import { localBirthToUtc } from './timezone';
+import { evaluateClassicalYogas } from './yogas-engine';
 import {
   AntarDasha,
   AshtakavargaTable,
@@ -40,7 +41,6 @@ import {
   PlanetPosition,
   PratyantarDasha,
   SevenGrahaId,
-  YogaResult,
 } from './types';
 
 const DEG2RAD = Math.PI / 180;
@@ -68,21 +68,6 @@ export function angularDiff(a: number, b: number): number {
 
 export function houseDistance(fromRashi: number, toRashi: number): number {
   return ((toRashi - fromRashi + 12) % 12) + 1; // 1..12
-}
-
-function ordinal(n: number): string {
-  const mod100 = n % 100;
-  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
-  switch (n % 10) {
-    case 1:
-      return `${n}st`;
-    case 2:
-      return `${n}nd`;
-    case 3:
-      return `${n}rd`;
-    default:
-      return `${n}th`;
-  }
 }
 
 export function formatDms(deg: number, includeSeconds = true): string {
@@ -751,330 +736,6 @@ function computeAshtakavarga(
   return { bav, bavTotals, sav, savByHouse, totalBindus };
 }
 
-function detectYogasAndDoshas(
-  lagna: PlanetPosition,
-  planets: PlanetPosition[],
-  byId: Record<PlanetId, PlanetPosition>,
-  houses: HouseInfo[],
-): {
-  yogas: YogaResult[];
-  manglik: KundliReport['manglik'];
-  kaalSarp: KundliReport['kaalSarp'];
-} {
-  const yogas: YogaResult[] = [];
-  const sun = byId.Sun;
-  const moon = byId.Moon;
-  const mars = byId.Mars;
-  const mercury = byId.Mercury;
-  const jupiter = byId.Jupiter;
-  const venus = byId.Venus;
-  const saturn = byId.Saturn;
-  const rahu = byId.Rahu;
-  const ketu = byId.Ketu;
-
-  const isKendra = (h: number) => [1, 4, 7, 10].includes(h);
-  const isTrikona = (h: number) => [1, 5, 9].includes(h);
-  const isDusthana = (h: number) => [6, 8, 12].includes(h);
-  const isStrong = (p: PlanetPosition) =>
-    p.dignity === 'Exalted' || p.dignity === 'Own Sign' || p.dignity === 'Moolatrikona';
-
-  // 1. Gajakesari Yoga: Jupiter in Kendra from Moon
-  const jupFromMoon = houseDistance(moon.rashi, jupiter.rashi);
-  if (isKendra(jupFromMoon)) {
-    yogas.push({
-      id: 'gajakesari',
-      name: 'Gajakesari Yoga',
-      sanskrit: 'गजकेसरी योग',
-      category: 'Auspicious',
-      present: true,
-      strength: isStrong(jupiter) || isStrong(moon) ? 'Strong' : 'Moderate',
-      planets: ['Jupiter', 'Moon'],
-      description: `Jupiter sits in the ${ordinal(jupFromMoon)} house from the Moon, bestowing wisdom, resilience, public respect, and steady prosperity.`,
-    });
-  }
-
-  // 2. Budha-Aditya Yoga: Sun & Mercury in same sign
-  if (sun.rashi === mercury.rashi) {
-    yogas.push({
-      id: 'budha-aditya',
-      name: 'Budha-Aditya Yoga',
-      sanskrit: 'बुधादित्य योग',
-      category: 'Auspicious',
-      present: true,
-      strength: mercury.isCombust ? 'Mild' : isStrong(sun) || isStrong(mercury) ? 'Strong' : 'Moderate',
-      planets: ['Sun', 'Mercury'],
-      description: mercury.isCombust
-        ? 'Sun and Mercury occupy the same sign (Mercury is combust), blending intellect with authority.'
-        : 'Sun and Mercury conjunct cleanly without combustion, enhancing analytical clarity, eloquence, and leadership.',
-    });
-  }
-
-  // 3. Chandra-Mangala Yoga: Moon & Mars conjunct or mutually opposing (7th)
-  const maFromMo = houseDistance(moon.rashi, mars.rashi);
-  if (maFromMo === 1 || maFromMo === 7) {
-    yogas.push({
-      id: 'chandra-mangala',
-      name: 'Chandra-Mangala Yoga',
-      sanskrit: 'चन्द्र-मंगल योग',
-      category: 'Dhana',
-      present: true,
-      strength: maFromMo === 1 ? 'Strong' : 'Moderate',
-      planets: ['Moon', 'Mars'],
-      description:
-        'Moon and Mars link by conjunction or opposition, driving enterprising energy, financial resourcefulness, and decisive willpower.',
-    });
-  }
-
-  // 4. Pancha Mahapurusha Yogas
-  const mahapurushaSpecs: Array<{
-    planet: PlanetPosition;
-    name: string;
-    desc: string;
-  }> = [
-    {
-      planet: mars,
-      name: 'Ruchaka Yoga',
-      desc: 'Mars in own/exalted sign inside a Kendra — courage, command, vitality, and protective leadership.',
-    },
-    {
-      planet: mercury,
-      name: 'Bhadra Yoga',
-      desc: 'Mercury in own/exalted sign inside a Kendra — keen intellect, communication mastery, and business acumen.',
-    },
-    {
-      planet: jupiter,
-      name: 'Hamsa Yoga',
-      desc: 'Jupiter in own/exalted sign inside a Kendra — ethical grace, wisdom, learning, and spiritual fortune.',
-    },
-    {
-      planet: venus,
-      name: 'Malavya Yoga',
-      desc: 'Venus in own/exalted sign inside a Kendra — refined aesthetics, harmony, artistic talent, and comforts.',
-    },
-    {
-      planet: saturn,
-      name: 'Shasha Yoga',
-      desc: 'Saturn in own/exalted sign inside a Kendra — discipline, enduring authority, patience, and organizational power.',
-    },
-  ];
-  for (const spec of mahapurushaSpecs) {
-    if (isStrong(spec.planet) && isKendra(spec.planet.house)) {
-      yogas.push({
-        id: spec.name.toLowerCase().replace(/\s+/g, '-'),
-        name: spec.name,
-        category: 'Mahapurusha',
-        present: true,
-        strength: 'Strong',
-        planets: [spec.planet.id],
-        description: spec.desc,
-      });
-    }
-  }
-
-  // 5. Dhana Yoga: 2nd & 11th / 5th / 9th lord conjunctions or exchange
-  const lord2 = byId[houses[1].lord];
-  const lord11 = byId[houses[10].lord];
-  const lord5 = byId[houses[4].lord];
-  const lord9 = byId[houses[8].lord];
-  if (lord2.rashi === lord11.rashi || lord2.rashi === lord9.rashi || lord5.rashi === lord11.rashi) {
-    yogas.push({
-      id: 'dhana-yoga',
-      name: 'Dhana Yoga',
-      category: 'Dhana',
-      present: true,
-      strength: 'Moderate',
-      planets: Array.from(new Set([lord2.id, lord11.id, lord5.id, lord9.id])).slice(0, 3),
-      description:
-        'Wealth-governing house lords (2nd, 5th, 9th, or 11th) unite in the same sign, supporting material growth and resource stability.',
-    });
-  }
-
-  // 6. Dharma-Karmadhipati Raja Yoga (9th & 10th lords conjunct or mutual aspect)
-  const lord10 = byId[houses[9].lord];
-  if (
-    lord9.id !== lord10.id &&
-    (lord9.rashi === lord10.rashi ||
-      lord9.aspectsHouses.includes(lord10.house) ||
-      lord10.aspectsHouses.includes(lord9.house))
-  ) {
-    yogas.push({
-      id: 'dharma-karma-raja',
-      name: 'Dharma-Karmadhipati Raja Yoga',
-      category: 'Raja Yoga',
-      present: true,
-      strength: lord9.rashi === lord10.rashi ? 'Strong' : 'Moderate',
-      planets: [lord9.id, lord10.id],
-      description: `The 9th lord (${lord9.name}) and 10th lord (${lord10.name}) connect directly, uniting fortune with career achievement.`,
-    });
-  }
-
-  // 7. Additional Kendra-Trikona Raja Yoga check
-  const lord1 = byId[houses[0].lord];
-  const lord4 = byId[houses[3].lord];
-  const lord7 = byId[houses[6].lord];
-  const kendraLords = [lord1, lord4, lord7, lord10];
-  const trikonaLords = [lord1, lord5, lord9];
-  for (const kl of kendraLords) {
-    for (const tl of trikonaLords) {
-      if (kl.id === tl.id) continue;
-      if (
-        (kl.id === lord9.id && tl.id === lord10.id) ||
-        (kl.id === lord10.id && tl.id === lord9.id)
-      ) {
-        continue;
-      }
-      if (kl.rashi === tl.rashi) {
-        yogas.push({
-          id: `raja-${kl.id}-${tl.id}`,
-          name: `Raja Yoga (${kl.code}–${tl.code})`,
-          category: 'Raja Yoga',
-          present: true,
-          strength: isKendra(kl.house) || isTrikona(tl.house) ? 'Strong' : 'Moderate',
-          planets: [kl.id, tl.id],
-          description: `Kendra lord ${kl.name} and Trikona lord ${tl.name} conjoin in the ${kl.house}th house (${RASHIS[kl.rashi].english}), supporting rise in status.`,
-        });
-        break;
-      }
-    }
-    if (yogas.filter((y) => y.category === 'Raja Yoga').length >= 3) break;
-  }
-
-  // 8. Viparita Raja Yoga (6th, 8th, or 12th lord in another dusthana)
-  const dusthanaLords = [
-    { h: 6, p: byId[houses[5].lord], name: 'Harsha' },
-    { h: 8, p: byId[houses[7].lord], name: 'Sarala' },
-    { h: 12, p: byId[houses[11].lord], name: 'Vimala' },
-  ];
-  for (const dl of dusthanaLords) {
-    if (isDusthana(dl.p.house)) {
-      yogas.push({
-        id: `viparita-${dl.name.toLowerCase()}`,
-        name: `Viparita Raja (${dl.name})`,
-        category: 'Raja Yoga',
-        present: true,
-        strength: dl.p.house === dl.h ? 'Moderate' : 'Mild',
-        planets: [dl.p.id],
-        description: `${dl.h}th lord ${dl.p.name} sits in the ${dl.p.house}th Dusthana house, turning adversity into resilience and unexpected breakthroughs.`,
-      });
-    }
-  }
-
-  // 9. Vargottama Planets (same sign in D1 and D9)
-  const vargottama = planets.filter((p) => p.isVargottama && p.id !== 'Rahu' && p.id !== 'Ketu');
-  if (vargottama.length > 0) {
-    yogas.push({
-      id: 'vargottama',
-      name: `Vargottama (${vargottama.map((p) => p.code).join(', ')})`,
-      category: 'Special',
-      present: true,
-      strength: vargottama.length >= 2 ? 'Strong' : 'Moderate',
-      planets: vargottama.map((p) => p.id),
-      description: `${vargottama.map((p) => p.name).join(', ')} occupy the exact same zodiac sign in both D1 (Rashi) and D9 (Navamsa), granting deep inner stability.`,
-    });
-  }
-
-  // 10. Neecha Bhanga (cancellation of debilitation)
-  for (const p of planets) {
-    if (p.dignity !== 'Debilitated' || p.id === 'Rahu' || p.id === 'Ketu') continue;
-    const debilLord = byId[RASHIS[p.rashi].lord];
-    const exaltSign = PLANET_META[p.id].exaltSign;
-    const exaltLord = exaltSign !== undefined ? byId[RASHIS[exaltSign].lord] : undefined;
-    if (
-      isKendra(debilLord.house) ||
-      isKendra(houseDistance(moon.rashi, debilLord.rashi)) ||
-      (exaltLord && isKendra(exaltLord.house))
-    ) {
-      yogas.push({
-        id: `neecha-bhanga-${p.id}`,
-        name: `Neecha Bhanga (${p.name})`,
-        category: 'Special',
-        present: true,
-        strength: 'Moderate',
-        planets: [p.id, debilLord.id],
-        description: `${p.name}'s debilitation in ${RASHIS[p.rashi].english} receives cancellation support via Kendra placement of ${debilLord.name}, transforming early struggles into mastery.`,
-      });
-    }
-  }
-
-  // 11. Manglik / Kuja Dosha check (houses 1, 2, 4, 7, 8, 12 from Lagna, Moon, Venus)
-  const manglikHouses = [1, 2, 4, 7, 8, 12];
-  const fromLagna = manglikHouses.includes(mars.house);
-  const fromMoon = manglikHouses.includes(mars.moonHouse);
-  const fromVenus = manglikHouses.includes(houseDistance(venus.rashi, mars.rashi));
-  const count = [fromLagna, fromMoon, fromVenus].filter(Boolean).length;
-  const severity: KundliReport['manglik']['severity'] =
-    count === 0 ? 'None' : count === 1 ? 'Mild' : count === 2 ? 'Moderate' : 'High';
-  const isManglik = fromLagna || (fromMoon && fromVenus);
-
-  let manglikNote = `Mars occupies the ${ordinal(mars.house)} house from Lagna (${ordinal(mars.moonHouse)} from Moon, ${ordinal(houseDistance(venus.rashi, mars.rashi))} from Venus). `;
-  if (!isManglik) {
-    manglikNote += 'No major Kuja Dosha indicated from the Ascendant.';
-  } else if (isStrong(mars)) {
-    manglikNote += 'Traditionally softened because Mars sits in its own or exalted sign.';
-  } else {
-    manglikNote +=
-      'Indicates strong assertive energy in partnerships; classical matching evaluates cancellation factors such as Jupiter aspects and D9 harmony.';
-  }
-
-  // 12. Kaal Sarp check (all 7 classical planets trapped strictly inside one semicircle between Rahu & Ketu)
-  const rLon = rahu.siderealLongitude;
-  const kLon = ketu.siderealLongitude;
-  const seven = [sun, moon, mars, mercury, jupiter, venus, saturn];
-  const inRahuToKetu = seven.every((p) => norm360(p.siderealLongitude - rLon) <= norm360(kLon - rLon));
-  const inKetuToRahu = seven.every((p) => norm360(p.siderealLongitude - kLon) <= norm360(rLon - kLon));
-  const ksPresent = inRahuToKetu || inKetuToRahu;
-  const ksNames = [
-    'Anant', 'Kulik', 'Vasuki', 'Shankhpal', 'Padma', 'Mahapadma',
-    'Takshak', 'Karkotak', 'Shankhchud', 'Ghatak', 'Vishdhar', 'Sheshnag',
-  ];
-  const ksType = ksPresent ? ksNames[rahu.house - 1] : null;
-  const kaalSarp: KundliReport['kaalSarp'] = {
-    present: ksPresent,
-    type: ksType,
-    note: ksPresent
-      ? `All seven classical planets fall on one side of the Rahu–Ketu nodal axis (${ksType} Kaal Sarp, Rahu in House ${rahu.house}).`
-      : 'Planets are distributed across both sides of the Rahu–Ketu nodal axis — no Kaal Sarp Yoga.',
-  };
-
-  if (ksPresent) {
-    yogas.push({
-      id: 'kaal-sarp',
-      name: `${ksType} Kaal Sarp Yoga`,
-      category: 'Dosha',
-      present: true,
-      strength: 'Moderate',
-      planets: ['Rahu', 'Ketu'],
-      description: kaalSarp.note,
-    });
-  }
-  if (isManglik) {
-    yogas.push({
-      id: 'manglik-dosha',
-      name: `Kuja / Manglik (${severity})`,
-      category: 'Dosha',
-      present: true,
-      strength: severity === 'High' ? 'Strong' : severity === 'Moderate' ? 'Moderate' : 'Mild',
-      planets: ['Mars'],
-      description: manglikNote,
-    });
-  }
-
-  void lagna;
-  return {
-    yogas,
-    manglik: {
-      isManglik,
-      severity,
-      fromLagna,
-      fromMoon,
-      fromVenus,
-      marsHouseLagna: mars.house,
-      note: manglikNote,
-    },
-    kaalSarp,
-  };
-}
-
 export function calculateKundli(
   input: BirthInput,
   referenceTimeMs?: number,
@@ -1361,8 +1022,8 @@ export function calculateKundli(
     referenceTimeMs,
   );
 
-  // Yogas & Doshas
-  const { yogas, manglik, kaalSarp } = detectYogasAndDoshas(lagna, planets, byId, houses);
+  // Yogas & Doshas (single source of truth in yogas-engine.ts)
+  const { present: yogas, manglik, kaalSarp } = evaluateClassicalYogas(lagna, planets, byId, houses);
 
   void J2000_JD;
 

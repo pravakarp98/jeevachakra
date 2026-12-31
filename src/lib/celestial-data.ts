@@ -967,3 +967,12 @@ export function getPlanetTextColor(id: PlanetId, mode: 'astronomical' | 'navagra
   const m = PLANET_META[id];
   return mode === 'astronomical' ? m.astroTextColor : m.vedicTextColor;
 }
+
+/**
+ * Theme-aware CSS variable reference for planet badge & legend text so dark mode
+ * brightens text inks while light mode and @media print stay strictly identical.
+ */
+export function getPlanetTextColorVar(id: PlanetId, mode: 'astronomical' | 'navagraha'): string {
+  const suffix = mode === 'astronomical' ? 'a' : 'n';
+  return `var(--p-ink-${id.toLowerCase()}-${suffix})`;
+}
