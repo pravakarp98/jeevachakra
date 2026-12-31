@@ -14,7 +14,7 @@ import {
   PLANET_META,
   RASHIS,
   getPlanetColor,
-  getPlanetTextColor,
+  getPlanetTextColorVar,
 } from '@/lib/celestial-data';
 import {
   ChartPlacement,
@@ -55,7 +55,7 @@ function renderPlanetBadgeSvg(
   onSelect?: (id: PlanetId) => void,
 ) {
   const fillOrb = getPlanetColor(p.id, colorMode);
-  const ink = getPlanetTextColor(p.id, colorMode);
+  const ink = getPlanetTextColorVar(p.id, colorMode);
   const ringColor = PLANET_META[p.id].astroRingColor;
   const label = getBadgeText(p);
 
@@ -89,10 +89,10 @@ function renderPlanetBadgeSvg(
         width={w}
         height={h}
         rx={rx}
-        fill={isHighlighted ? '#F5EFE4' : '#FFFFFF'}
-        fillOpacity={isHighlighted ? 0.98 : 0.92}
-        stroke={isHighlighted ? '#A67F43' : ink}
-        strokeOpacity={isHighlighted ? 0.95 : 0.26}
+        fill={isHighlighted ? 'var(--chart-badge-active)' : 'var(--chart-badge-bg)'}
+        fillOpacity={isHighlighted ? 0.98 : 0.94}
+        stroke={isHighlighted ? 'var(--chart-badge-stroke-active)' : ink}
+        strokeOpacity={isHighlighted ? 0.95 : 0.32}
         strokeWidth={isHighlighted ? 1.4 : 0.85}
       />
       {showDot && (
@@ -117,7 +117,7 @@ function renderPlanetBadgeSvg(
             cy={y}
             r={orbRadius}
             fill={fillOrb}
-            stroke={ringColor ?? '#1A1815'}
+            stroke={ringColor ?? 'var(--chart-badge-orb-stroke)'}
             strokeOpacity={p.id === 'Sun' && colorMode === 'astronomical' ? 0.7 : 0.28}
             strokeWidth={0.65}
           />
@@ -136,11 +136,11 @@ function renderPlanetBadgeSvg(
       >
         {label}
         {hasRetro ? (
-          <tspan fontSize={fontSize * 0.72} dy={-fontSize * 0.22} fill="#9E2A2B">
+          <tspan fontSize={fontSize * 0.72} dy={-fontSize * 0.22} fill="var(--chart-retro-ink)">
             *
           </tspan>
         ) : p.isCombust ? (
-          <tspan fontSize={fontSize * 0.72} dy={-fontSize * 0.22} fill="#B45309">
+          <tspan fontSize={fontSize * 0.72} dy={-fontSize * 0.22} fill="var(--chart-combust-ink)">
             °
           </tspan>
         ) : null}
@@ -182,32 +182,32 @@ function NorthIndianChart({
       role="img"
       aria-label={`${chart.meta.title} in North Indian Diamond style`}
     >
-      {/* Subtle warm ivory card background */}
+      {/* Subtle warm ivory / midnight card background */}
       <rect
         x={L}
         y={T}
         width={R - L}
         height={B - T}
         rx="12"
-        fill="#FDFCF9"
-        stroke="#D9D0C1"
+        fill="var(--chart-bg)"
+        stroke="var(--chart-line-cell)"
         strokeWidth="1.5"
       />
 
       {/* Soft highlight on 1st House (Lagna) */}
       <polygon
         points={NORTH_HOUSE_POLYGONS[1].map((pt) => `${pt.x},${pt.y}`).join(' ')}
-        fill="#F6F0E4"
-        fillOpacity="0.65"
+        fill="var(--chart-lagna-fill)"
+        fillOpacity="0.72"
       />
 
       {/* House diagonal & diamond sacred lines */}
-      <line x1={L} y1={T} x2={R} y2={B} stroke="#CFC4B2" strokeWidth="1.2" />
-      <line x1={R} y1={T} x2={L} y2={B} stroke="#CFC4B2" strokeWidth="1.2" />
+      <line x1={L} y1={T} x2={R} y2={B} stroke="var(--chart-line)" strokeWidth="1.2" />
+      <line x1={R} y1={T} x2={L} y2={B} stroke="var(--chart-line)" strokeWidth="1.2" />
       <polygon
         points={`${M},${T} ${R},${M} ${M},${B} ${L},${M}`}
         fill="none"
-        stroke="#BFA988"
+        stroke="var(--chart-diamond)"
         strokeWidth="1.35"
       />
 
@@ -223,7 +223,7 @@ function NorthIndianChart({
             y={pos.y}
             textAnchor="middle"
             dominantBaseline="central"
-            fill={house === 1 ? '#8C6730' : '#9B9183'}
+            fill={house === 1 ? 'var(--chart-rashi-lagna)' : 'var(--chart-rashi-ink)'}
             fontSize={compact ? 11 : 12}
             fontWeight={house === 1 ? 700 : 500}
             className="tabular-nums"
@@ -314,8 +314,8 @@ function SouthIndianChart({
         width={cell * 4}
         height={cell * 4}
         rx="12"
-        fill="#FDFCF9"
-        stroke="#D4C9B8"
+        fill="var(--chart-bg)"
+        stroke="var(--chart-line-outer)"
         strokeWidth="1.5"
       />
 
@@ -325,15 +325,15 @@ function SouthIndianChart({
         y={pad + cell}
         width={cell * 2}
         height={cell * 2}
-        fill="#FAF6EF"
-        stroke="#DDD3C2"
+        fill="var(--chart-panel)"
+        stroke="var(--chart-panel-stroke)"
         strokeWidth="1"
       />
       <text
         x="240"
         y="214"
         textAnchor="middle"
-        fill="#A67F43"
+        fill="var(--chart-accent-ink)"
         fontSize="11"
         fontWeight="600"
         letterSpacing="0.16em"
@@ -344,7 +344,7 @@ function SouthIndianChart({
         x="240"
         y="242"
         textAnchor="middle"
-        fill="#1A1815"
+        fill="var(--chart-title-ink)"
         fontSize={compact ? 17 : 20}
         fontWeight="600"
         fontFamily="var(--font-cormorant), Georgia, serif"
@@ -355,7 +355,7 @@ function SouthIndianChart({
         x="240"
         y="268"
         textAnchor="middle"
-        fill="#6B645A"
+        fill="var(--chart-sub-ink)"
         fontSize="11.5"
       >
         {RASHIS[chart.lagnaRashi].english} Lagna
@@ -389,15 +389,15 @@ function SouthIndianChart({
               y={y0}
               width={cell}
               height={cell}
-              fill={isLagna ? '#F6F0E4' : 'transparent'}
-              fillOpacity="0.65"
-              stroke="#D9D0C1"
+              fill={isLagna ? 'var(--chart-lagna-fill)' : 'transparent'}
+              fillOpacity="0.72"
+              stroke="var(--chart-line-cell)"
               strokeWidth="1"
             />
             {isLagna && (
               <path
                 d={`M ${x0 + 1} ${y0 + 14} L ${x0 + 14} ${y0 + 1} M ${x0 + 1} ${y0 + 10} L ${x0 + 10} ${y0 + 1}`}
-                stroke="#A67F43"
+                stroke="var(--chart-accent-ink)"
                 strokeWidth="1.4"
                 strokeLinecap="round"
               />
@@ -405,7 +405,7 @@ function SouthIndianChart({
             <text
               x={x0 + (isLagna ? 19 : 8)}
               y={y0 + 14}
-              fill={isLagna ? '#8C6730' : '#8A8073'}
+              fill={isLagna ? 'var(--chart-rashi-lagna)' : 'var(--chart-rashi-south)'}
               fontSize="10.5"
               fontWeight={isLagna ? 700 : 500}
             >
@@ -415,7 +415,7 @@ function SouthIndianChart({
               x={x0 + cell - 8}
               y={y0 + 14}
               textAnchor="end"
-              fill="#AEA495"
+              fill="var(--chart-house-muted)"
               fontSize="10"
               className="tabular-nums"
             >
@@ -505,15 +505,15 @@ function EastIndianChart({
       role="img"
       aria-label={`${chart.meta.title} in East Indian style`}
     >
-      <rect x="18" y="18" width="444" height="444" rx="12" fill="#FDFCF9" stroke="#D4C9B8" strokeWidth="1.5" />
-      <rect x="166" y="166" width="148" height="148" fill="#FAF6EF" stroke="#DDD3C2" strokeWidth="1" />
-      <text x="240" y="226" textAnchor="middle" fill="#A67F43" fontSize="11" fontWeight="600" letterSpacing="0.16em">
+      <rect x="18" y="18" width="444" height="444" rx="12" fill="var(--chart-bg)" stroke="var(--chart-line-outer)" strokeWidth="1.5" />
+      <rect x="166" y="166" width="148" height="148" fill="var(--chart-panel)" stroke="var(--chart-panel-stroke)" strokeWidth="1" />
+      <text x="240" y="226" textAnchor="middle" fill="var(--chart-accent-ink)" fontSize="11" fontWeight="600" letterSpacing="0.16em">
         {chart.meta.id.toUpperCase()}
       </text>
-      <text x="240" y="250" textAnchor="middle" fill="#1A1815" fontSize={compact ? 16 : 19} fontWeight="600" fontFamily="var(--font-cormorant), Georgia, serif">
+      <text x="240" y="250" textAnchor="middle" fill="var(--chart-title-ink)" fontSize={compact ? 16 : 19} fontWeight="600" fontFamily="var(--font-cormorant), Georgia, serif">
         {chart.meta.sanskrit}
       </text>
-      <text x="240" y="272" textAnchor="middle" fill="#6B645A" fontSize="10.5">
+      <text x="240" y="272" textAnchor="middle" fill="var(--chart-sub-ink)" fontSize="10.5">
         East Indian
       </text>
 
@@ -536,9 +536,9 @@ function EastIndianChart({
           <g key={`east-${cell.rashi}`}>
             <polygon
               points={cell.poly}
-              fill={isLagna ? '#F6F0E4' : 'transparent'}
-              fillOpacity="0.65"
-              stroke="#CFC4B2"
+              fill={isLagna ? 'var(--chart-lagna-fill)' : 'transparent'}
+              fillOpacity="0.72"
+              stroke="var(--chart-line)"
               strokeWidth="1.15"
             />
             <text
@@ -546,7 +546,7 @@ function EastIndianChart({
               y={cell.labelY}
               textAnchor="middle"
               dominantBaseline="central"
-              fill={isLagna ? '#8C6730' : '#968B7D'}
+              fill={isLagna ? 'var(--chart-rashi-lagna)' : 'var(--chart-rashi-east)'}
               fontSize="10"
               fontWeight={isLagna ? 700 : 500}
             >
@@ -645,10 +645,10 @@ function SkyWheelChart({
       role="img"
       aria-label={`${chart.meta.title} as Circular Sidereal Sky Wheel`}
     >
-      <circle cx={cx} cy={cy} r={rOuter} fill="#FDFCF9" stroke="#CFC4B2" strokeWidth="1.4" />
-      <circle cx={cx} cy={cy} r={rSignInner} fill="#FAF7F1" stroke="#D9D0C1" strokeWidth="1" />
-      <circle cx={cx} cy={cy} r={rNakInner} fill="#FFFFFF" stroke="#E6DED0" strokeWidth="1" />
-      <circle cx={cx} cy={cy} r={rCore} fill="#FAF6EF" stroke="#E6DED0" strokeWidth="1" />
+      <circle cx={cx} cy={cy} r={rOuter} fill="var(--chart-bg)" stroke="var(--chart-line)" strokeWidth="1.4" />
+      <circle cx={cx} cy={cy} r={rSignInner} fill="var(--chart-ring-alt)" stroke="var(--chart-line-cell)" strokeWidth="1" />
+      <circle cx={cx} cy={cy} r={rNakInner} fill="var(--chart-ring-core)" stroke="var(--chart-line-soft)" strokeWidth="1" />
+      <circle cx={cx} cy={cy} r={rCore} fill="var(--chart-panel)" stroke="var(--chart-line-soft)" strokeWidth="1" />
 
       {/* 12 Sidereal Rashi sectors */}
       {RASHIS.map((rashi) => {
@@ -658,7 +658,7 @@ function SkyWheelChart({
         const mid = polar((rOuter + rSignInner) / 2, sDeg + 15);
         return (
           <g key={`wheel-r-${rashi.index}`}>
-            <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke="#D4C9B8" strokeWidth="1" />
+            <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke="var(--chart-line-outer)" strokeWidth="1" />
             <text
               x={mid.x}
               y={mid.y - 4.5}
@@ -675,7 +675,7 @@ function SkyWheelChart({
               y={mid.y + 8.5}
               textAnchor="middle"
               dominantBaseline="central"
-              fill="#6B645A"
+              fill="var(--chart-sub-ink)"
               fontSize="8.2"
               fontWeight="600"
               letterSpacing="0.06em"
@@ -694,7 +694,7 @@ function SkyWheelChart({
         return (
           <g key={`wheel-n-${nak.index}`}>
             <title>{`${nak.name} · Yogatara: ${nak.yogatara} (${nak.spectralClass}, ${nak.starColorName})`}</title>
-            <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke="#E4DDD0" strokeWidth="0.7" />
+            <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke="var(--chart-line-nak)" strokeWidth="0.7" />
             <circle cx={starPos.x} cy={starPos.y} r="4.6" fill={nak.starHex} fillOpacity="0.28" />
             <circle
               cx={starPos.x}
@@ -714,7 +714,7 @@ function SkyWheelChart({
         y1={cy}
         x2={cx + rOuter}
         y2={cy}
-        stroke="#A67F43"
+        stroke="var(--chart-accent-ink)"
         strokeWidth="1"
         strokeDasharray="4 4"
         strokeOpacity="0.45"
@@ -725,8 +725,8 @@ function SkyWheelChart({
         width="36"
         height="20"
         rx="10"
-        fill="#F5EFE4"
-        stroke="#A67F43"
+        fill="var(--chart-asc-bg)"
+        stroke="var(--chart-accent-ink)"
         strokeWidth="1.1"
       />
       <text
@@ -734,22 +734,22 @@ function SkyWheelChart({
         y={cy}
         textAnchor="middle"
         dominantBaseline="central"
-        fill="#7C5D29"
+        fill="var(--chart-asc-ink)"
         fontSize="9.8"
         fontWeight="700"
       >
         ASC
       </text>
-      <circle cx={cx - rOuter} cy={cy} r="3" fill="#A67F43" />
+      <circle cx={cx - rOuter} cy={cy} r="3" fill="var(--chart-accent-ink)" />
 
       {/* Center observatory label */}
-      <text x={cx} y={cy - 20} textAnchor="middle" fill="#A67F43" fontSize="9.5" fontWeight="600" letterSpacing="0.16em">
+      <text x={cx} y={cy - 20} textAnchor="middle" fill="var(--chart-accent-ink)" fontSize="9.5" fontWeight="600" letterSpacing="0.16em">
         {chart.meta.id.toUpperCase()} · {RASHIS[chart.lagnaRashi].short.toUpperCase()}
       </text>
-      <text x={cx} y={cy + 4} textAnchor="middle" fill="#1A1815" fontSize="19" fontWeight="600" fontFamily="var(--font-cormorant), Georgia, serif">
+      <text x={cx} y={cy + 4} textAnchor="middle" fill="var(--chart-title-ink)" fontSize="19" fontWeight="600" fontFamily="var(--font-cormorant), Georgia, serif">
         {chart.meta.sanskrit}
       </text>
-      <text x={cx} y={cy + 24} textAnchor="middle" fill="#6B645A" fontSize="9.8">
+      <text x={cx} y={cy + 24} textAnchor="middle" fill="var(--chart-sub-ink)" fontSize="9.8">
         27 Yogatara Stars
       </text>
 
@@ -759,7 +759,7 @@ function SkyWheelChart({
         const truePt = polar(rPlanetTick, plotLon);
         const tickInner = polar(rPlanetTick - 8, plotLon);
         const lblPt = polar(rPlanetLabel, displayAngles[idx]);
-        const ink = getPlanetTextColor(p.id, colorMode);
+        const ink = getPlanetTextColorVar(p.id, colorMode);
         const isHighlighted = activePlanet === p.id;
         const isDimmed = activePlanet !== null && activePlanet !== p.id;
 
@@ -771,7 +771,7 @@ function SkyWheelChart({
               y1={tickInner.y}
               x2={lblPt.x}
               y2={lblPt.y}
-              stroke={isHighlighted ? '#A67F43' : ink}
+              stroke={isHighlighted ? 'var(--chart-accent-ink)' : ink}
               strokeWidth={isHighlighted ? 1.2 : 0.75}
               strokeOpacity="0.45"
             />
